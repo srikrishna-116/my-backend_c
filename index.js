@@ -2,13 +2,7 @@ import express from "express";
 import db from "./db.js";
 import userRouter from "./routes/user.js";
 import postRouter from "./routes/Post2.js"; 
-
 import commentRoutes from './routes/comment.js';
-
-
-
-
-
 import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
@@ -21,17 +15,22 @@ db();
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: [
+    "http://localhost:3000",       // local frontend
+    process.env.CLIENT_URL         // deployed frontend
+  ],
   credentials: true,
 }));
 app.use(express.json());
 app.use(cookieParser());
 
+// Routes
 app.use("/api/user", userRouter);
 app.use("/api/posts", postRouter); 
 app.use('/api/comments', commentRoutes);
 
-const PORT = 5000;
+// Start server
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);
 });
